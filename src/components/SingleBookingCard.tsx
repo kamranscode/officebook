@@ -50,15 +50,15 @@ export const SingleBookingCard: React.FC<SingleBookingCardProps> = ({booking, ha
 
     return(
         <div>
-            <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-center">
-                <p className="text-sm font-medium text-slate-800">You have a <span className="font-semibold text-indigo-700">{meetingDuration}-minute</span> booking in <span className="font-semibold">{roomName}</span> on {format(booking.startTime, `EEEE, MMMM do, yyyy, kk:mm`)}</p>
+            <div className="flex flex-col items-start justify-between gap-4 rounded-md border border-hairline bg-paper p-4 sm:flex-row sm:items-center">
+                <p className="text-sm text-ink">You have a <span className="font-mono font-medium text-forest">{meetingDuration}-min</span> booking in <span className="font-medium">{roomName}</span> on {format(booking.startTime, `EEEE, MMMM do, yyyy, kk:mm`)}</p>
                 <button 
                     type="button" 
                     onClick={() => handleOpenModal(booking.id)}
-                    className="btn btn-sm btn-outline btn-error"
+                    className="rounded-md border border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-clay transition-colors hover:border-clay hover:bg-clay hover:text-white"
                 >Cancel</button>
             </div>
-            <dialog id={`modal_confirm_delete_${booking.id}`} className="rounded-2xl bg-white p-6 shadow-2xl backdrop:bg-slate-900/50">
+            <dialog id={`modal_confirm_delete_${booking.id}`} className="rounded-lg border border-hairline bg-surface p-6 shadow-2xl backdrop:bg-ink/50">
                 <form method="dialog">
                     <h3 className="font-bold text-lg text-center">Cancel booking?</h3>
                     <p className="py-4">

@@ -1,11 +1,11 @@
 .react-calendar {
   max-width: 100%;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e4e0d8;
   font-family: inherit;
   line-height: 1.25em;
-  border-radius: 16px;
-  padding: 12px;
+  border-radius: 8px;
+  padding: 16px;
 }
 
 .react-calendar--doubleView {
@@ -33,7 +33,7 @@
   margin: 0;
   border: 0;
   outline: none;
-  border-radius: 10px;
+  border-radius: 6px;
 }
 
 .react-calendar button:enabled:hover {
@@ -49,26 +49,27 @@
 .react-calendar__navigation button {
   min-width: 44px;
   background: none;
-  font-weight: 600;
-  color: #0f172a;
+  font-weight: 500;
+  color: #141413;
 }
 
 .react-calendar__navigation button:disabled {
-  background-color: #f8fafc;
-  color: #94a3b8;
+  background-color: #f6f4ef;
+  color: #a8a29e;
 }
 
 .react-calendar__navigation button:enabled:hover,
 .react-calendar__navigation button:enabled:focus {
-  background-color: #f1f5f9;
+  background-color: #f6f4ef;
 }
 
 .react-calendar__month-view__weekdays {
   text-align: center;
   text-transform: uppercase;
-  font-weight: 600;
-  font-size: 0.75em;
-  color: #64748b;
+  font-weight: 500;
+  font-size: 0.7em;
+  letter-spacing: 0.1em;
+  color: #57534e;
 }
 
 .react-calendar__month-view__weekdays__weekday {
@@ -76,16 +77,16 @@
 }
 
 .react-calendar__month-view__days__day--weekend {
-  color: #4f46e5;
+  color: #1b4332;
 }
 
 .react-calendar__month-view__days__day--neighboringMonth {
-  color: #94a3b8;
+  color: #a8a29e;
 }
 
 .react-calendar__tile {
   max-width: 100%;
-  min-height: 84px;
+  min-height: 80px;
   padding: 10px 6px;
   background: none;
   text-align: center;
@@ -94,33 +95,33 @@
 }
 
 .react-calendar__tile:disabled {
-  background-color: #f8fafc;
-  color: #cbd5e1;
+  background-color: #faf9f6;
+  color: #d6d3d1;
 }
 
 .react-calendar__tile:enabled:hover,
 .react-calendar__tile:enabled:focus {
-  background-color: #eef2ff;
-  color: #4f46e5;
+  background-color: #f6f4ef;
+  color: #141413;
 }
 
 .react-calendar__tile--now {
-  background: #f0f9ff;
-  font-weight: 700;
+  background: #f6f4ef;
+  font-weight: 600;
 }
 
 .react-calendar__tile--now:enabled:hover,
 .react-calendar__tile--now:enabled:focus {
-  background: #e0f2fe;
+  background: #ebe7df;
 }
 
 .react-calendar__tile--active {
-  background: #4f46e5;
-  color: #ffffff;
+  background: #1b4332;
+  color: #f6f4ef;
 }
 
 .react-calendar__tile--active:enabled:hover,
 .react-calendar__tile--active:enabled:focus {
-  background: #4338ca;
-  color: #ffffff;
+  background: #143326;
+  color: #f6f4ef;
 }

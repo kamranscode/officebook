@@ -14,12 +14,12 @@ export const NavbarMain: React.FC = () => {
     <header className={`sticky top-0 z-40 ${siteConfig.colors.nav}`}>
       <div className="container">
         <div className="flex h-16 items-center justify-between">
-          {/* Left: Mobile Menu + Brand */}
+          {/* Left: Mobile menu + Wordmark */}
           <div className="flex items-center gap-3">
             <div className="dropdown dropdown-bottom md:hidden">
               <label
                 tabIndex={0}
-                className="btn btn-ghost btn-square btn-sm text-slate-200"
+                className="btn btn-ghost btn-square btn-sm text-ink"
                 aria-label="Open menu"
               >
                 <svg
@@ -32,20 +32,20 @@ export const NavbarMain: React.FC = () => {
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
+                    strokeWidth={1.5}
+                    d="M4 7h16M4 12h16M4 17h16"
                   />
                 </svg>
               </label>
               <ul
                 tabIndex={0}
-                className="menu dropdown-content z-50 mt-3 w-52 rounded-xl border border-slate-200 bg-white p-2 text-slate-800 shadow-xl"
+                className="menu dropdown-content z-50 mt-3 w-52 rounded-lg border border-hairline bg-surface p-2 text-ink shadow-lg"
               >
                 <li>
-                  <Link href="/">Home</Link>
+                  <Link href="/">Overview</Link>
                 </li>
                 <li>
-                  <Link href="/pricing">Pricing</Link>
+                  <Link href="/pricing">Membership</Link>
                 </li>
                 {sessionData && (
                   <>
@@ -53,7 +53,7 @@ export const NavbarMain: React.FC = () => {
                       <Link href="/account">Dashboard</Link>
                     </li>
                     <li>
-                      <Link href="/account/booking">Book a Space</Link>
+                      <Link href="/account/booking">Book a Room</Link>
                     </li>
                     <li>
                       <Link href="/account/billing">Billing</Link>
@@ -63,59 +63,62 @@ export const NavbarMain: React.FC = () => {
               </ul>
             </div>
 
-            <Link href="/" className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white shadow-sm">
-                DF
-              </span>
-              <span className="text-lg font-bold tracking-tight text-white">
+            <Link
+              href="/"
+              className="flex items-baseline gap-2 text-ink transition-opacity hover:opacity-80"
+            >
+              <span className="font-serif text-2xl tracking-tight">
                 {siteConfig.companyName}
+              </span>
+              <span className="hidden font-mono text-[10px] uppercase tracking-[0.2em] text-muted sm:inline">
+                WORKSPACES
               </span>
             </Link>
           </div>
 
-          {/* Center: Desktop Nav */}
-          <nav className="hidden items-center gap-1 md:flex">
+          {/* Center: Clean Editorial Nav */}
+          <nav className="hidden items-center gap-8 md:flex">
             <Link
               href="/"
-              className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+              className={`text-sm transition-colors ${
                 isActive("/")
-                  ? "bg-slate-800 text-white"
-                  : "text-slate-300 hover:bg-slate-800/60 hover:text-white"
+                  ? "font-medium text-ink underline decoration-forest decoration-2 underline-offset-8"
+                  : "text-muted hover:text-ink"
               }`}
             >
-              Home
+              Overview
             </Link>
             <Link
               href="/pricing"
-              className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+              className={`text-sm transition-colors ${
                 isActive("/pricing")
-                  ? "bg-slate-800 text-white"
-                  : "text-slate-300 hover:bg-slate-800/60 hover:text-white"
+                  ? "font-medium text-ink underline decoration-forest decoration-2 underline-offset-8"
+                  : "text-muted hover:text-ink"
               }`}
             >
-              Pricing
+              Membership
             </Link>
             {sessionData && (
               <>
                 <Link
                   href="/account"
-                  className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                  className={`text-sm transition-colors ${
                     router.pathname === "/account"
-                      ? "bg-slate-800 text-white"
-                      : "text-slate-300 hover:bg-slate-800/60 hover:text-white"
+                      ? "font-medium text-ink underline decoration-forest decoration-2 underline-offset-8"
+                      : "text-muted hover:text-ink"
                   }`}
                 >
                   Dashboard
                 </Link>
                 <Link
                   href="/account/booking"
-                  className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                  className={`text-sm transition-colors ${
                     isActive("/account/booking")
-                      ? "bg-slate-800 text-white"
-                      : "text-slate-300 hover:bg-slate-800/60 hover:text-white"
+                      ? "font-medium text-ink underline decoration-forest decoration-2 underline-offset-8"
+                      : "text-muted hover:text-ink"
                   }`}
                 >
-                  Book a Space
+                  Book a Room
                 </Link>
               </>
             )}
@@ -127,44 +130,46 @@ export const NavbarMain: React.FC = () => {
               <div className="dropdown dropdown-end">
                 <label
                   tabIndex={0}
-                  className="btn btn-ghost btn-circle avatar ring-2 ring-indigo-500/60"
+                  className="flex cursor-pointer items-center gap-2.5 rounded-full border border-hairline bg-surface py-1 pl-1 pr-3 transition-colors hover:border-ink/30"
                 >
-                  <div className="w-9 rounded-full">
-                    <img
-                      src={
-                        sessionData.user.image ??
-                        "/static/images/avatar_placeholder.png"
-                      }
-                      alt={sessionData.user.name ?? "User avatar"}
-                    />
-                  </div>
+                  <img
+                    src={
+                      sessionData.user.image ??
+                      "/static/images/avatar_placeholder.png"
+                    }
+                    alt={sessionData.user.name ?? "User avatar"}
+                    className="h-7 w-7 rounded-full object-cover"
+                  />
+                  <span className="hidden max-w-[110px] truncate text-xs font-medium text-ink sm:inline">
+                    {sessionData.user.name ?? "Account"}
+                  </span>
                 </label>
                 <ul
                   tabIndex={0}
-                  className="menu dropdown-content z-50 mt-3 w-56 rounded-xl border border-slate-200 bg-white p-2 text-slate-800 shadow-xl"
+                  className="menu dropdown-content z-50 mt-2 w-56 rounded-lg border border-hairline bg-surface p-2 text-ink shadow-xl"
                 >
                   <li className="px-3 py-2">
-                    <p className="pointer-events-none truncate text-sm font-semibold text-slate-900">
+                    <p className="pointer-events-none truncate text-sm font-medium text-ink">
                       {sessionData.user?.name}
                     </p>
-                    <p className="pointer-events-none truncate text-xs text-slate-500">
+                    <p className="pointer-events-none truncate text-xs text-muted">
                       {sessionData.user?.email}
                     </p>
                   </li>
-                  <li className="my-1 border-t border-slate-100" />
+                  <li className="my-1 border-t border-hairline" />
                   <li>
                     <Link href="/account">Dashboard</Link>
                   </li>
                   <li>
-                    <Link href="/account/booking">Book a Space</Link>
+                    <Link href="/account/booking">Book a Room</Link>
                   </li>
                   <li>
                     <Link href="/account/billing">Billing</Link>
                   </li>
-                  <li className="my-1 border-t border-slate-100" />
+                  <li className="my-1 border-t border-hairline" />
                   <li>
                     <button
-                      className="text-rose-600 hover:bg-rose-50"
+                      className="text-clay hover:bg-paper"
                       onClick={() => void signOut()}
                     >
                       Sign Out
@@ -173,12 +178,18 @@ export const NavbarMain: React.FC = () => {
                 </ul>
               </div>
             ) : (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-4">
                 <Link
                   href="/login"
-                  className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-500"
+                  className="text-sm font-medium text-muted transition-colors hover:text-ink"
                 >
-                  Sign In
+                  Sign in
+                </Link>
+                <Link
+                  href="/pricing"
+                  className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-forest"
+                >
+                  Book a desk
                 </Link>
               </div>
             )}

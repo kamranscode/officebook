@@ -41,26 +41,29 @@ const Account: NextPageWithLayout = () => {
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-            Dashboard
-          </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-forest">
+            Member Overview
+          </p>
+          <h1 className="mt-1 font-serif text-4xl tracking-tight text-ink">
             {session.data?.user.name
-              ? `Welcome back, ${session.data.user.name}. View and manage your upcoming bookings.`
-              : "View and manage your upcoming bookings."}
+              ? `Welcome back, ${session.data.user.name}`
+              : "Your Bookings"}
+          </h1>
+          <p className="mt-1 text-sm text-muted">
+            Review upcoming room reservations or schedule a new slot.
           </p>
         </div>
         <Link
           href="/account/booking"
-          className="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-500"
+          className="inline-flex items-center justify-center rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-forest"
         >
-          + New Booking
+          New Booking
         </Link>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="rounded-lg border border-hairline bg-surface p-6">
         <UserBookings />
       </div>
     </>

@@ -40,21 +40,21 @@ export const Billing: React.FC<BillingProps> = ({
 
     // Tailwind control for styling
     const profileMainBox = "w-full"
-    const profileHeader = "rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-    const subPlanTitle = "text-xl font-semibold text-slate-900"
-    const subPlanTitleFragment = "ml-1 rounded-lg bg-indigo-50 px-2.5 py-1 text-indigo-700"
-    const subPlanDescription = "mt-2 text-sm text-slate-600"
+    const profileHeader = "rounded-lg border border-hairline bg-surface p-6"
+    const subPlanTitle = "font-serif text-2xl text-ink"
+    const subPlanTitleFragment = "ml-1.5 font-mono text-sm uppercase tracking-wider text-forest"
+    const subPlanDescription = "mt-2 text-sm text-muted"
     const profileHeaderInterior = "mt-5 flex flex-wrap items-center justify-between gap-4"
 
     const profileSecondBox = "mt-8 mb-16 flex flex-col w-full gap-6"
-    const upgradeCardBase = "w-full rounded-2xl border border-slate-200 p-6 shadow-sm"
-    const upgradeCardDescription = "py-2 text-sm text-slate-300"
-    const upgradeCardTitle = "flex justify-between text-lg font-bold text-white"
+    const upgradeCardBase = "w-full rounded-lg border border-hairline bg-surface p-6"
+    const upgradeCardDescription = "py-2 text-sm text-muted"
+    const upgradeCardTitle = "flex justify-between font-serif text-2xl text-ink"
 
-    const upgradeCardToPro = `${upgradeCardBase} bg-gradient-to-r from-slate-900 to-indigo-950`
-    const upgradeCardToPlusConference = `${upgradeCardBase} bg-gradient-to-r from-slate-900 to-slate-800`
-    const upgradeCardToPlusPhone = `${upgradeCardBase} bg-gradient-to-r from-slate-900 to-slate-800`
-    const upgradeCardToBasic = `${upgradeCardBase} bg-gradient-to-r from-slate-800 to-slate-700`
+    const upgradeCardToPro = `${upgradeCardBase}`
+    const upgradeCardToPlusConference = `${upgradeCardBase}`
+    const upgradeCardToPlusPhone = `${upgradeCardBase}`
+    const upgradeCardToBasic = `${upgradeCardBase}`
 
     // The control flow is a simple if / else if / else that determines the user "profile"
     // 

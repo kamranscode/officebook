@@ -5,7 +5,7 @@ export const REFUND_TIME_LIMIT_SHORTER = REFUND_TIME_LIMIT - 600_000; // minus 1
 
 export const siteConfig = {
   companyName: "DeskFlow",
-  webpageTagline: "Modern coworking spaces, meeting rooms & focus pods on demand.",
+  webpageTagline: "Quiet architectural workspaces, private booths, and meeting rooms on demand.",
   webUrl: "http://localhost:3000",
   webImg: "/static/images/conference-room.jpg",
   siteAuthor: "DeskFlow",
@@ -15,11 +15,11 @@ export const siteConfig = {
     businessPeople: "/static/images/business-people.jpg",
   },
   colors: {
-    nav: "bg-slate-950/95 backdrop-blur border-b border-slate-800/80",
-    navText: "text-slate-100",
-    footer: "bg-slate-950 border-t border-slate-800/80",
-    footerText: "text-slate-300",
-    main: "bg-slate-50",
+    nav: "bg-paper/95 backdrop-blur-md border-b border-hairline",
+    navText: "text-ink",
+    footer: "bg-ink text-paper",
+    footerText: "text-paper/80",
+    main: "bg-paper",
   },
   price: {
     subscriptions: {

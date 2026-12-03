@@ -1,34 +1,34 @@
 interface CardOfferingsProps {
   title: string;
   text: string;
-  badge?: string;
+  meta?: string;
   image?: string;
 }
 
 export const CardOfferings: React.FC<CardOfferingsProps> = ({
   title,
   text,
-  badge,
+  meta,
   image = "/static/images/conference-room.jpg",
 }) => {
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
-      <div className="relative h-44 w-full overflow-hidden bg-slate-100">
+    <article className="flex flex-col overflow-hidden rounded-lg border border-hairline bg-surface">
+      <div className="h-52 w-full overflow-hidden border-b border-hairline bg-paper">
         <img
           src={image}
           alt={title}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          className="h-full w-full object-cover"
         />
-        {badge && (
-          <span className="absolute left-3 top-3 rounded-full bg-slate-950/80 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur">
-            {badge}
-          </span>
+      </div>
+      <div className="flex flex-1 flex-col p-6">
+        {meta && (
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-forest">
+            {meta}
+          </p>
         )}
+        <h3 className="mt-2 font-serif text-2xl text-ink">{title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
       </div>
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-lg font-bold text-slate-900">{title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">{text}</p>
-      </div>
-    </div>
+    </article>
   );
 };

@@ -140,9 +140,10 @@ const BillingPage: NextPageWithLayout = () => {
                 <meta name="description" content={`Booking for ${siteConfig.companyName}`}/>
                 <link rel="icon" href="/favicon.ico" />
             </Head>
-            <div className="flex w-full flex-col">
-                <h1 className="text-3xl font-bold tracking-tight text-slate-900">Billing &amp; Membership</h1>
-                <p className="mt-1 text-sm text-slate-500">Manage your active subscription plan and payment details.</p>
+            <div className="flex w-full flex-col border-b border-hairline pb-6">
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-forest">Account</p>
+                <h1 className="mt-1 font-serif text-4xl tracking-tight text-ink">Membership &amp; Billing</h1>
+                <p className="mt-1 text-sm text-muted">Manage your active plan, upgrades, and Stripe payment details.</p>
             </div>
             {userSubscriptionPlan &&
             typeof isCanceled === "boolean" && (

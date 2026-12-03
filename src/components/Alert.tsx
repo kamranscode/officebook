@@ -6,10 +6,10 @@ interface AlertProps {
 export const Alert: React.FC<AlertProps> = ({ text, dark }) => {
   return (
     <div
-      className={`w-full rounded-xl border px-4 py-3.5 text-sm font-medium ${
+      className={`w-full rounded-md border px-4 py-3.5 text-sm ${
         dark
-          ? "border-slate-200 bg-white text-slate-700 shadow-sm"
-          : "border-slate-700 bg-slate-900 text-slate-100"
+          ? "border-hairline bg-surface text-ink"
+          : "border-ink bg-ink text-paper"
       }`}
     >
       {text}

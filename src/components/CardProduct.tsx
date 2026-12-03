@@ -29,7 +29,7 @@ export const CardProduct: React.FC<CardProps> = ({
     bulletPoints = [],
     priceTag,
     priceDescription = "Billed monthly. Cancel anytime.",
-    purchaseBtnDescription = "Get Started",
+    purchaseBtnDescription = "Select Plan",
   },
   featured = false,
   active = true,
@@ -48,20 +48,18 @@ export const CardProduct: React.FC<CardProps> = ({
 
   return (
     <div
-      className={`flex h-full flex-col rounded-2xl border bg-white p-6 transition-shadow ${
+      className={`flex h-full flex-col rounded-lg border p-7 ${
         featured
-          ? "border-indigo-500 shadow-xl shadow-indigo-500/10 ring-1 ring-indigo-500"
-          : "border-slate-200 shadow-sm hover:shadow-md"
+          ? "border-ink bg-ink text-paper"
+          : "border-hairline bg-surface text-ink"
       }`}
     >
-      <div className="flex items-start justify-between gap-2">
-        <h3 className="text-xl font-bold text-slate-900">{title}</h3>
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="font-serif text-2xl tracking-tight">{title}</h3>
         {badgeText && (
           <span
-            className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide ${
-              featured
-                ? "bg-indigo-600 text-white"
-                : "bg-emerald-100 text-emerald-800"
+            className={`font-mono text-[10px] uppercase tracking-[0.14em] ${
+              featured ? "text-emerald-300" : "text-forest"
             }`}
           >
             {badgeText}
@@ -69,40 +67,69 @@ export const CardProduct: React.FC<CardProps> = ({
         )}
       </div>
 
-      <p className="mt-2 text-sm text-slate-600">{description}</p>
+      <p
+        className={`mt-2 text-sm leading-relaxed ${
+          featured ? "text-paper/70" : "text-muted"
+        }`}
+      >
+        {description}
+      </p>
 
       {priceTag !== undefined && (
-        <div className="mt-5 rounded-xl bg-slate-50 p-4">
-          <div className="flex items-baseline gap-1">
-            <span className="text-lg font-semibold text-slate-700">£</span>
-            <span className="text-4xl font-extrabold tracking-tight text-slate-900">
+        <div
+          className={`mt-6 border-y py-5 ${
+            featured ? "border-paper/15" : "border-hairline"
+          }`}
+        >
+          <div className="flex items-baseline gap-1 font-mono">
+            <span className="text-base">£</span>
+            <span className="text-4xl font-medium tracking-tight">
               {priceTag}
             </span>
-            <span className="text-sm text-slate-500">/month</span>
+            <span
+              className={`text-xs ${featured ? "text-paper/60" : "text-muted"}`}
+            >
+              / month
+            </span>
           </div>
-          <p className="mt-1 text-xs text-slate-500">{priceDescription}</p>
+          <p
+            className={`mt-1.5 text-xs ${
+              featured ? "text-paper/60" : "text-muted"
+            }`}
+          >
+            {priceDescription}
+          </p>
         </div>
       )}
 
       <ul className="mt-6 flex flex-1 flex-col gap-3">
         {bulletPoints.map((point, index) => (
-          <li key={index} className="flex items-start gap-2.5 text-sm text-slate-600">
-            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-xs font-bold text-indigo-600">
-              ✓
+          <li
+            key={index}
+            className={`flex items-start gap-2.5 text-sm ${
+              featured ? "text-paper/85" : "text-muted"
+            }`}
+          >
+            <span
+              className={`font-mono text-xs ${
+                featured ? "text-emerald-300" : "text-forest"
+              }`}
+            >
+              —
             </span>
             <span>{point}</span>
           </li>
         ))}
       </ul>
 
-      <div className="mt-6 pt-4">
+      <div className="mt-8">
         {active && (
           <button
             type="button"
-            className={`w-full rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
+            className={`w-full rounded-md px-4 py-3 text-sm font-medium transition-colors ${
               featured
-                ? "bg-indigo-600 text-white hover:bg-indigo-500"
-                : "bg-slate-900 text-white hover:bg-slate-800"
+                ? "bg-paper text-ink hover:bg-paper/90"
+                : "bg-ink text-paper hover:bg-forest"
             }`}
             onClick={purchaseHandler}
           >

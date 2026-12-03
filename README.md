@@ -11,7 +11,7 @@ Reserve communal desks, acoustic phone booths, and conference rooms in real time
 - **Real-Time Room & Time-Slot Booking** — Select a room, inspect live calendar availability, and book open slots with conflict prevention.
 - **Monthly Memberships & Pay-As-You-Go** — Supports 4 subscription tiers (`Pro`, `+Conference`, `+Phone`, `Basic`) plus `FlexPay` for one-off room reservations.
 - **Stripe Checkout, Billing Portal & Webhooks** — Seamless subscription upgrades/downgrades, self-service billing portal, resumable pending checkouts, and automatic refunds on eligible cancellations made more than 48 hours before start time.
-- **OAuth Authentication** — Sign in with Google, GitHub, or Discord powered by NextAuth.js and the Prisma Adapter.
+- **OAuth Authentication** — Sign in with Google or GitHub powered by NextAuth.js and the Prisma Adapter.
 - **Type-Safe End-to-End API** — tRPC routers with Zod validation and Prisma ORM.
 - **Responsive Modern UI** — Built with Tailwind CSS and DaisyUI, including a dashboard, booking wizard, and billing management view.
 
@@ -24,7 +24,7 @@ Reserve communal desks, acoustic phone booths, and conference rooms in real time
 | Framework | Next.js 14 (Pages Router), React 18, TypeScript 5 |
 | API | tRPC v10, React Query, SuperJSON, Zod |
 | Database & ORM | Prisma 5 (CockroachDB / PostgreSQL) |
-| Authentication | NextAuth.js v4 (Google, GitHub, Discord) |
+| Authentication | NextAuth.js v4 (Google, GitHub) |
 | Payments | Stripe API & Webhooks |
 | Styling | Tailwind CSS 3, DaisyUI 4 |
 
@@ -69,7 +69,6 @@ Copy `.env.example` to `.env` and fill in your credentials:
 | `NEXTAUTH_SECRET` | Secret for signing sessions (`openssl rand -base64 32`) |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google OAuth 2.0 credentials |
 | `GITHUB_ID` / `GITHUB_SECRET` | GitHub OAuth App credentials |
-| `DISCORD_CLIENT_ID` / `DISCORD_CLIENT_SECRET` | Discord OAuth2 credentials |
 | `STRIPE_API_KEY` | Stripe secret key (`sk_test_...` or `sk_live_...`) |
 | `STRIPE_WEBHOOK_SECRET` | Stripe webhook signing secret (`whsec_...`) |
 | `STRIPE_PRO_MONTHLY_PLAN_ID` | Stripe Price ID for the Pro monthly subscription |

@@ -105,9 +105,10 @@ const BookingPage: NextPageWithLayout<BookingPageProps> = (props) => {
                 <meta name="description" content={`Booking for ${siteConfig.companyName}`}/>
                 <link rel="icon" href="/favicon.ico" />
             </Head>
-            <div className="flex w-full flex-col">
-                <h1 className="text-3xl font-bold tracking-tight text-slate-900">Book a Space</h1>
-                <p className="mt-1 text-sm text-slate-500">Select a room, pick a date, and reserve your time slot.</p>
+            <div className="flex w-full flex-col border-b border-hairline pb-6">
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-forest">Reservations</p>
+                <h1 className="mt-1 font-serif text-4xl tracking-tight text-ink">Book a Room</h1>
+                <p className="mt-1 text-sm text-muted">Select a room, pick a date, and choose an available time slot.</p>
             </div>
             <Booking />
         </>

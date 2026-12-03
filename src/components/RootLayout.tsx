@@ -13,13 +13,11 @@ function RootLayout({ children }: RootLayoutProps) {
   return (
     <div
       data-theme="deskflow"
-      className="flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased"
+      className="flex min-h-screen flex-col bg-paper text-ink antialiased selection:bg-forest selection:text-paper"
     >
       <ToastProvider>
         <NavbarMain />
-        <main
-          className={`flex flex-1 flex-col items-center ${siteConfig.colors.main}`}
-        >
+        <main className={`flex flex-1 flex-col items-center ${siteConfig.colors.main}`}>
           {children}
         </main>
         <Footer />

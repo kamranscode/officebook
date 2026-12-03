@@ -237,7 +237,7 @@ export const Calendar: React.FC<calendarProps> = ({bookings, date, setDate, sele
                                 ) : (
                                     // No booking is found that matches the time, therefore active button is rendered
                                     // to set the new hourly time for the next step.
-                                    <button className={`flex rounded-xl border px-5 py-3 text-sm font-semibold transition-colors ${(
+                                    <button className={`flex rounded-md border px-5 py-3 font-mono text-sm font-medium transition-colors ${(
                                         // This checks if the user has selected a time display, and if so, 
                                         // should render a different set of button colors.
                                         date.dateTime?.getFullYear() === time.getFullYear() &&
@@ -246,9 +246,9 @@ export const Calendar: React.FC<calendarProps> = ({bookings, date, setDate, sele
                                         date.dateTime?.getHours() === time.getHours() &&
                                         date.dateTime?.getMinutes() === time.getMinutes()
                                         ) ? (
-                                            "border-indigo-600 bg-indigo-600 text-white shadow-sm"     
+                                            "border-forest bg-forest text-paper"     
                                         ) : (       
-                                            "border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:bg-indigo-50" 
+                                            "border-hairline bg-surface text-ink hover:border-ink/40 hover:bg-paper" 
                                         )}`}
                                         type="button"
                                         onClick={() => setDate((prev) => ({ ...prev, dateTime: time }))}
