@@ -25,8 +25,6 @@ export const Booking: React.FC = () => {
     const { data: rooms } = api.booking.getRooms.useQuery();
     const { 
         data: userSubscriptionPlan, 
-        isLoading: userSubscriptionPlanLoading, 
-        isError: userSubscriptionPlanError 
     } = api.stripe.getUserSubscriptionPlan.useQuery();
     
     const [ date, setDate ] = useState<DateType>({

@@ -77,7 +77,7 @@ export const Calendar: React.FC<calendarProps> = ({bookings, date, setDate, sele
                     className="REACT-CALENDAR p-2"
                     view="month"
                     value={date.justDate} // added to reset the date whenever the user switches between already-rendered calendars
-                    tileContent={({ activeStartDate, date, view }) => {
+                    tileContent={({ activeStartDate: _activeStartDate, date, view }) => {
                         // Calendar tile content display control.
                         if (view === "month") {
                             if (bookings) {

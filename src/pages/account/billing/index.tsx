@@ -100,7 +100,6 @@ const BillingPage: NextPageWithLayout = () => {
     // TODO fix to cover all sub types
     const { 
         data: isCanceled, 
-        isLoading: stripeIsCancelledLoading, 
         isError: stripeIsCancelledError 
     } = api.stripe.checkUserStripeCancellation.useQuery(
         {

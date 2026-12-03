@@ -6,7 +6,7 @@ import RootLayout from "~/components/RootLayout";
 import { type NextPageWithLayout } from "~/pages/_app";
 import { getServerAuthSession } from "~/server/auth";
 import { useRouter } from "next/router";
-import { useErrorToast, useInfoToast, useSuccessToast } from "~/components/ToastContext";
+import { useInfoToast, useSuccessToast } from "~/components/ToastContext";
 import { prisma } from "~/server/db";
 import { stripe } from "~/server/stripe/stripeClient";
 import { createStripeSessionResume, forceStripeSessionExpire } from "~/server/stripe/stripeServerSideHandlers";
@@ -59,7 +59,6 @@ interface BookingPageProps {
 const BookingPage: NextPageWithLayout<BookingPageProps> = (props) => {
     const { url, cancelUrl } = props;
     const toastSuccess = useSuccessToast();
-    const toastError = useErrorToast();
     const toastInfo = useInfoToast();
     const router = useRouter();
     const { status = "default" } = router.query;

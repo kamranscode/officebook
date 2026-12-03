@@ -37,16 +37,16 @@ export const BtnUpdateSubscription: React.FC<BtnUpdateSubscriptionProps> = ({
     let btnSubTierText = ""
 
     switch (subTierToUpdate) {
-        case "toPro":
+        case UpdateSubTier.toPro:
             btnSubTierText = "PRO";
             break;
-        case "toPlusConference":
+        case UpdateSubTier.toPlusConference:
             btnSubTierText = "+Conference";
             break;
-        case "toPlusPhone":
+        case UpdateSubTier.toPlusPhone:
             btnSubTierText = "+Phone";
             break;
-        case "toBasic":
+        case UpdateSubTier.toBasic:
             btnSubTierText = "Basic";
             break;
         default:
