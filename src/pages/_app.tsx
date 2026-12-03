@@ -3,7 +3,6 @@ import { type NextPage } from "next";
 import { type AppProps } from "next/app";
 import { type ReactElement, type ReactNode } from "react";
 import { SessionProvider } from "next-auth/react";
-import { DM_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { api } from "~/utils/api";
 
 // STYLES - globals.css always goes on top
@@ -12,25 +11,6 @@ import "~/styles/Calendar.css";
 import "~/styles/Data-title.css";
 import "~/styles/Site-utils.css";
 import "react-toastify/dist/ReactToastify.css";
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  weight: ["400", "500", "600", "700"],
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  variable: "--font-serif",
-  weight: ["400"],
-  style: ["normal", "italic"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  weight: ["400", "500"],
-});
 
 export type NextPageWithLayout<P = NonNullable<unknown>, IP = P> = NextPage<
   P,
@@ -50,9 +30,7 @@ const MyApp: React.FC<AppPropsWithLayout<{ session: Session | null }>> = ({
   const getLayout = Component.getLayout ?? ((page) => page);
 
   return (
-    <div
-      className={`${dmSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans`}
-    >
+    <div className="font-sans">
       {/* eslint-disable-next-line @typescript-eslint/no-unsafe-assignment */}
       <SessionProvider session={session}>
         {getLayout(<Component {...pageProps} />)}
