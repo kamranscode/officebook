@@ -8,7 +8,7 @@ import { checkWhatRoom } from "~/utils/utils";
 
 type SingleBookingCardProps = {
     booking: Booking;
-    handleDeleteBooking: (bookingId: string, bookingUserId: string) => void,
+    handleDeleteBooking: (bookingId: string) => void,
 }
 
 /**
@@ -89,7 +89,7 @@ export const SingleBookingCard: React.FC<SingleBookingCardProps> = ({booking, ha
                         <button
                             type="button"
                             className="btn btn-primary hover:bg-red-500"
-                            onClick={() => handleDeleteBooking(booking.id, booking.userId)}
+                            onClick={() => handleDeleteBooking(booking.id)}
                         >
                             Confirm Cancellation
                         </button>

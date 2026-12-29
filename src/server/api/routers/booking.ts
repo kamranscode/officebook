@@ -43,48 +43,35 @@ export const bookingRouter = createTRPCRouter({
             });
         }),
     deleteBooking: protectedProcedure
-        .input(z.object({ bookingId: z.string(), bookingUserId: z.string() }))
+        .input(z.object({ bookingId: z.string() }))
         .mutation(async ({ ctx, input }) => {
-            // TODO this check is likely a redundancy
-            if (ctx.session?.user.id !== input.bookingUserId) {
-                console.log("CTX User ID does not match booking User ID");
-                throw new TRPCError({ 
-                    code: 'BAD_REQUEST',
-                    message: 'Logged user ID does not match User ID on target booking',
-                });
-            }
-            // TODO implement refund procedure here
-            const purchasedBooking = await ctx.prisma.booking.findFirst({
+            // Ownership comes from the session, never from client input. Someone else's
+            // booking looks the same as a missing one, so its existence isn't revealed.
+            const booking = await ctx.prisma.booking.findFirst({
                 where: {
-                    AND: [
-                        {
-                            id: input.bookingId,
-                        },
-                        {
-                            paymentIntentId: {
-                                not: {
-                                    equals: null,
-                                }
-                            }
-                        }
-                    ]
+                    id: input.bookingId,
+                    userId: ctx.session.user.id,
                 }
             });
-            
-            console.log("===> PURCHASED BOOKING\n", purchasedBooking);
+
+            if (!booking) {
+                throw new TRPCError({
+                    code: 'NOT_FOUND',
+                    message: 'Booking not found',
+                });
+            }
+
             if (
-                purchasedBooking && 
-                purchasedBooking.paymentIntentId &&
-                (purchasedBooking.startTime.getTime() - new Date().getTime()) > REFUND_TIME_LIMIT_SHORTER
+                booking.paymentIntentId &&
+                (booking.startTime.getTime() - new Date().getTime()) > REFUND_TIME_LIMIT_SHORTER
             ) {
-                console.log("===> Condition fires!!");
-                const refund = await createStripeRefund({paymentIntentId: purchasedBooking.paymentIntentId, stripe: ctx.stripe});
+                const refund = await createStripeRefund({paymentIntentId: booking.paymentIntentId, stripe: ctx.stripe});
                 console.log("==> REFUND OBJECT\n", refund);
             }
 
             return await ctx.prisma.booking.delete({
                 where: {
-                    id: input.bookingId,
+                    id: booking.id,
                 }
             });
         }),

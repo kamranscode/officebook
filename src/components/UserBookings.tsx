@@ -27,11 +27,10 @@ export const UserBookings: React.FC = () => {
         }
     });
 
-    const handleDeleteBooking = (bookingId: string, bookingUserId: string) => {
+    const handleDeleteBooking = (bookingId: string) => {
         try {
             deleteBooking.mutate({
                 bookingId: bookingId,
-                bookingUserId: bookingUserId,
             });
         } catch (error) {
             if (error instanceof Error) {

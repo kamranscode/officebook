@@ -153,7 +153,6 @@ export const Booking: React.FC = () => {
         try {
             deleteBooking.mutate({
                 bookingId: booking.id,
-                bookingUserId: booking.userId,
             });
         } catch (error) {
             if (error instanceof Error) {

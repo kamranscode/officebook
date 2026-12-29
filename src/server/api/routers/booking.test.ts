@@ -63,7 +63,6 @@ describe("bookingRouter.deleteBooking", () => {
 
     const result = await createCaller("owner-1").deleteBooking({
       bookingId: "booking-1",
-      bookingUserId: "owner-1",
     });
 
     expect(result).toEqual(booking);
@@ -76,5 +75,45 @@ describe("bookingRouter.deleteBooking", () => {
     expect(mocks.deleteBooking).toHaveBeenCalledWith({
       where: { id: "booking-1" },
     });
+  });
+
+  it.each([
+    { kind: "paid", paymentIntentId: "pi_b" },
+    { kind: "unpaid", paymentIntentId: null },
+  ])("rejects with NOT_FOUND and issues no refund when a user cancels someone else's $kind booking", async ({ paymentIntentId }) => {
+    // Well outside the 48-hour no-refund window.
+    const startTime = new Date(Date.now() + 7 * 24 * HOUR);
+    const booking = {
+      id: "booking-b",
+      userId: "user-b",
+      roomId: "room-1",
+      startTime,
+      endTime: new Date(startTime.getTime() + HOUR),
+      createdAt: new Date(),
+      updatedAt: new Date(),
+      paymentIntentId,
+    };
+    // Behave like the database: a query scoped to another user finds nothing.
+    type Where = { userId?: string; AND?: Where[] };
+    mocks.findFirst.mockImplementation(({ where }: { where: Where }) => {
+      const scopedToOtherUser = [where, ...(where.AND ?? [])].some(
+        ({ userId }) => userId !== undefined && userId !== booking.userId,
+      );
+      return Promise.resolve(scopedToOtherUser ? null : booking);
+    });
+    mocks.deleteBooking.mockResolvedValue(booking);
+    mocks.createStripeRefund.mockResolvedValue({
+      id: "re_b",
+      status: "succeeded",
+    });
+
+    const outcome: unknown = await createCaller("user-a")
+      .deleteBooking({ bookingId: "booking-b" })
+      .catch((error: unknown) => error);
+
+    // Soft assertions so one run reports every violated expectation.
+    expect.soft(outcome).toMatchObject({ code: "NOT_FOUND" });
+    expect.soft(mocks.createStripeRefund).not.toHaveBeenCalled();
+    expect.soft(mocks.deleteBooking).not.toHaveBeenCalled();
   });
 });
